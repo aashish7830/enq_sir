@@ -1,0 +1,452 @@
+@model MyAppModels.AmadModel
+@{
+    ViewData["Title"] = "Update Amad"; 
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+@await Component.InvokeAsync("Business", new { name = "Header" })
+
+
+<div class="col-lg-9 p-4">
+    
+
+            <nav class="my-breadcrumb">
+                <a href="#">Home</a>
+                <span class="separator">›</span>
+                <a href="/Home/Amad">Amad</a>
+                <span class="separator">›</span>
+                <span>Update</span>
+            </nav>
+
+
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header">
+                    <h4 class="mb-0">Update Amad (Kacchi Parchi: @Model.KacchiParchiId)</h4>
+                </div>
+                <div class="card-body">
+
+                     
+
+
+                <form asp-action="UpdateAmad" class="row g-3 mt-2" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <input type="hidden" name="KacchiParchiId" value="@Model.KacchiParchiId">
+                    <input type="hidden" name="PartyId" value="@Model.PartyId">
+                    <input type="hidden" name="KacchiParchiId" value="@Model.KacchiParchiId">
+                    
+                  
+                        <div class="col-md-12 mb-3">
+                            <b>Party</b>
+                            <h3>@Model.PartyFullName</h3>
+                        </div>
+               
+                    <script>
+                        $(document).ready(function () {
+                            $('.party-dropdown').select2({
+                                placeholder: "-select-",
+                                allowClear: true,
+                                width: '100%'
+                            });
+
+                            // Autofocus on the search bar when dropdown opens
+                            $('.party-dropdown').on('select2:open', function () {
+                                setTimeout(() => {
+                                    document.querySelector('.select2-container--open .select2-search__field').focus();
+                                }, 0);
+                            });
+                        });
+                    </script>
+
+               
+                        <div class="col-md-12 col-12 mb-3">
+                            <b>Loading By (Staff)</b>
+                            <select asp-for="LoadingByUserId" class="party-dropdown" required="required"
+                                    asp-items="@(new SelectList(ViewBag.Users, "Id", "UserFullName"))">
+                                <option value="">-select-</option>
+                            </select>
+                            <span asp-validation-for="LoadingByUserId" class="text-danger"></span>
+                        </div>
+               
+
+
+
+
+                
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Amad Date</b>
+                            <input asp-for="AmadDate" type="datetime-local" class="form-control" readonly
+                                   value="@(Model?.AmadDate.HasValue == true ? Model.AmadDate.Value.ToString("yyyy-MM-ddTHH:mm") : DateTime.Now.ToString("yyyy-MM-ddTHH:mm"))" />
+                        </div>
+
+
+                        <input type="hidden"  asp-for="@Model.KacchiParchiId" class="form-control" />
+                    
+
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Amad Pkts</b>
+                            <input asp-for="Pkts" class="form-control" />
+                            <span asp-validation-for="Pkts" class="text-danger"></span>
+                        </div>
+
+
+                        
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Marka</b>
+                            <input asp-for="@Model.Marka" class="form-control" readonly />
+                            <span asp-validation-for="Marka" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="col-md-3 col-6 mb-3">
+
+                            <b>Commodity</b>
+
+                            @* <select asp-for="CommodityId" class="form-control" asp-items="@(new SelectList(ViewBag.Commodities, "Id", "Name"))">
+                                <option>-select-</option>
+                            </select> *@
+                    <input type="hidden" asp-for="@Model.CommodityId" class="form-control" readonly />
+                    <input asp-for="@Model.CommodityName" class="form-control" readonly />
+
+                            <span asp-validation-for="CommodityId" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Amad Grading</b> 
+                            <select asp-for="GradingId" class="form-control" asp-items="@(new SelectList(ViewBag.Gradings, "Id", "Name"))">
+                                <option>-select-</option>
+                            </select>
+                            <span asp-validation-for="GradingId" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Kism</b> 
+                            <select asp-for="KismId" class="form-control" asp-items="@(new SelectList(ViewBag.Kism, "Id", "Name"))">
+                                <option>-select-</option>
+                            </select>
+                            <span asp-validation-for="KismId" class="text-danger"></span>
+                        </div>  
+                   
+               
+
+                    <h3 class="mt-4">Positions</h3>
+             
+
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Room</b>
+                            <input type="text" name="RoomNumber" value="@Model.RoomNumber" class="form-control" />
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Floor</b>
+                            <input type="text" class="form-control" name="FloorNumber" value="@Model.FloorNumber" />
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <b>Block</b>
+                            <input type="text" name="Block" class="form-control" value="@Model.Block" />
+                        </div>
+                        <div class="col-md-12 col-6 mb-3">
+                            <b>Detail</b>
+                            <input type="text" name="PositionDetail" value="@Model.PositionDetail" class="form-control" />
+                        </div>
+
+
+
+
+                @* <div class="form-group mb-4">
+                    <div class="col-md-2">
+                        <b>Enclosed File(s)</b>
+                    </div>
+
+                    <div class="col-md-10">
+                        <br />
+                        <!-- name must match AmadModel.Files -->
+                        <input type="file" name="Files"
+                               accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.ppt,.pptx,.mp4,.avi,.mov,.mkv"
+                               multiple required />
+                        <small class="form-text text-muted">
+                            Allowed: Images (JPG, PNG, GIF), PDF, Word, PPT, Videos (MP4, AVI, MOV, MKV)
+                        </small>
+                        <small class="form-text text-muted">At least one image required. You may upload multiple images.</small>
+                    </div>
+                </div> *@
+
+
+                <div class="form-group mb-4">
+                   
+
+                    <div class="col">
+
+                         <div class="mb-3">
+                        <b>Enclosed File(s)</b>
+                    </div>
+
+
+                        <br />
+                        <!-- name must match AmadModel.Files -->
+                        <input id="fileInput" type="file" name="Files"
+                               accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.ppt,.pptx,.mp4,.avi,.mov,.mkv"
+                               multiple required />
+                        <small class="form-text text-muted">
+                            Allowed: Images (JPG, PNG, GIF), PDF, Word, PPT, Videos (MP4, AVI, MOV, MKV)
+                        </small>
+                        <small class="form-text text-muted">At least one image required. You may upload multiple images.</small>
+
+                        <!-- Preview container -->
+                        <div id="filePreview" class="mt-3"></div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+                <div class="mt-5 py-5 pt-5">
+                    @if (ViewBag.Files != null)
+                    {
+                        foreach (var item in ViewBag.Files)
+                        {
+                            var ext = System.IO.Path.GetExtension(item.FileUrl)?.ToLower();
+
+                            if (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".gif")
+                            {
+                                <a href="@item.FileUrl" target="_blank">
+                                    <img src="@item.FileUrl" class="mb-5" style="width:100%;max-height:150px !important;object-fit:scale-down" />
+                                </a>
+                            }
+                            else if (ext == ".mp4" || ext == ".avi" || ext == ".mov" || ext == ".mkv")
+                            {
+                                <video controls class="mb-5" style="width:100%;max-height:400px;object-fit:contain">
+                                    <source src="@item.FileUrl" type="video/mp4" />
+                                    Your browser does not support the video tag.
+                                </video>
+                            }
+                            else if (ext == ".pdf")
+                            {
+                                <iframe src="@item.FileUrl" class="mb-5" style="width:100%;height:500px;" frameborder="0"></iframe>
+                            }
+                            else if (ext == ".doc" || ext == ".docx" || ext == ".ppt" || ext == ".pptx")
+                            {
+                                <a href="@item.FileUrl" target="_blank" class="btn btn-outline-primary mb-5">
+                                    Download @ext.ToUpper() File
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@item.FileUrl" target="_blank" class="btn btn-outline-secondary mb-5">
+                                    Download File
+                                </a>
+                            }
+                        }
+                    }
+
+                </div>
+
+
+
+
+
+
+
+
+
+                    <div class="row mb-5 pb-5">
+                        <div class="col-md-4">
+                            <input type="submit" value="Update" class="btn btn-primary" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div> 
+    <!-- /Add New Deals -->
+</div>
+<!-- /Main Wrapper -->
+
+
+
+
+
+<style>
+    /* Preview gallery */
+    #filePreview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .preview-card {
+        width: 150px;
+        border: 1px solid #e3e3e3;
+        border-radius: 6px;
+        padding: 6px;
+        text-align: center;
+        font-size: 13px;
+        position: relative;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+        .preview-card img,
+        .preview-card video {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+    .preview-filename {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .remove-file {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        background: rgba(0,0,0,0.6);
+        color: #fff;
+        border: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+    .preview-icon {
+        font-size: 42px;
+        margin: 8px 0;
+    }
+</style>
+
+<script>
+    $(function () {
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('filePreview');
+
+        // helper to create object URL safely and revoke later
+        function createObjectURL(file) {
+            try {
+                return URL.createObjectURL(file);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Build preview for a single File object
+        function buildPreviewCard(file, index) {
+            const ext = (file.name.split('.').pop() || '').toLowerCase();
+            const card = document.createElement('div');
+            card.className = 'preview-card';
+            card.dataset.index = index;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-file';
+            removeBtn.type = 'button';
+            removeBtn.title = 'Remove this file';
+            removeBtn.innerHTML = '&times;';
+            card.appendChild(removeBtn);
+
+            if (['jpg','jpeg','png','gif'].includes(ext)) {
+                const img = document.createElement('img');
+                img.src = createObjectURL(file);
+                img.alt = file.name;
+                card.appendChild(img);
+            } else if (['mp4','mov','avi','mkv','webm'].includes(ext)) {
+                const vid = document.createElement('video');
+                vid.controls = false;
+                vid.muted = true;
+                vid.preload = 'metadata';
+                vid.src = createObjectURL(file);
+                // show first frame as preview; muted autoplay to load poster
+                vid.onloadeddata = function() { vid.pause(); };
+                card.appendChild(vid);
+            } else if (ext === 'pdf') {
+                const icon = document.createElement('div');
+                icon.className = 'preview-icon';
+                icon.innerText = 'PDF';
+                card.appendChild(icon);
+            } else if (['doc','docx','ppt','pptx'].includes(ext)) {
+                const icon = document.createElement('div');
+                icon.className = 'preview-icon';
+                icon.innerText = ext.toUpperCase();
+                card.appendChild(icon);
+            } else {
+                const icon = document.createElement('div');
+                icon.className = 'preview-icon';
+                icon.innerText = 'FILE';
+                card.appendChild(icon);
+            }
+
+            const fname = document.createElement('div');
+            fname.className = 'preview-filename';
+            fname.title = file.name;
+            fname.innerText = file.name;
+            card.appendChild(fname);
+
+            return card;
+        }
+
+        // Render previews from FileList
+        function renderPreviews(fileList) {
+            // clear
+            preview.innerHTML = '';
+            for (let i = 0; i < fileList.length; i++) {
+                const file = fileList[i];
+                const card = buildPreviewCard(file, i);
+                preview.appendChild(card);
+            }
+        }
+
+        // Update input.files using DataTransfer after remove
+        function removeFileAt(indexToRemove) {
+            const dt = new DataTransfer();
+            const currentFiles = fileInput.files;
+            for (let i = 0; i < currentFiles.length; i++) {
+                if (i === indexToRemove) continue;
+                dt.items.add(currentFiles[i]);
+            }
+            fileInput.files = dt.files;
+            renderPreviews(fileInput.files);
+        }
+
+        // On change -> show previews
+        fileInput.addEventListener('change', function (e) {
+            renderPreviews(fileInput.files);
+        });
+
+        // Delegate remove clicks (works for dynamically created buttons)
+        preview.addEventListener('click', function (e) {
+            if (e.target.closest('.remove-file')) {
+                const card = e.target.closest('.preview-card');
+                const idx = parseInt(card.dataset.index, 10);
+                // Attempt to remove the file and re-render
+                try {
+                    removeFileAt(idx);
+                } catch (err) {
+                    // If DataTransfer isn't supported, provide fallback: clear input and warn user
+                    fileInput.value = '';
+                    preview.innerHTML = '';
+                    alert('Your browser does not support programmatic file removal. Please re-select files without the ones you want removed.');
+                }
+            }
+        });
+
+        // If there are server-side existing files shown in ViewBag.Files, keep them as-is.
+        // (Your existing code already renders them. This preview system handles files chosen client-side.)
+    });
+</script>
+
+
+

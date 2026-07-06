@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Amad</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .my-breadcrumb a {
+            text-decoration: none;
+            color: #0d6efd;
+        }
+        .my-breadcrumb .separator {
+            margin: 0 8px;
+            color: #6c757d;
+        }
+        /* Vertical Party Info Box Styling */
+        .party-vertical-box {
+            background-color: #f1f3f9;
+            border-left: 4px solid #0d6efd;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .party-item {
+            margin-bottom: 8px;
+        }
+        .party-item:last-child {
+            margin-bottom: 0;
+        }
+        .party-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6c757d;
+            font-weight: 700;
+            display: block;
+        }
+        .party-value {
+            font-size: 1.1rem;
+            color: #212529;
+            font-weight: 600;
+        }
+        /* Preview gallery */
+        #filePreview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .preview-card {
+            width: 140px;
+            border: 1px solid #e3e3e3;
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+            font-size: 13px;
+            position: relative;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .preview-card img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .preview-filename {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .remove-file {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 18px;
+        }
+        /* Saved Media Gallery */
+        .saved-media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 130px));
+            gap: 15px;
+        }
+        .saved-card {
+            position: relative;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            transition: transform 0.2s;
+        }
+        .saved-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        .saved-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+        }
+        .saved-card-footer {
+            padding: 4px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 p-4">
+            
+            <nav class="my-breadcrumb mb-3">
+                <a href="#">Home</a>
+                <span class="separator">›</span>
+                <a href="#">Amad</a>
+                <span class="separator">›</span>
+                <span class="text-secondary">Update</span>
+            </nav>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 text-dark fw-bold">Update Amad (Kacchi Parchi: 3)</h5>
+                </div>
+                <div class="card-body p-4">
+
+                    <form class="row g-3" id="amadForm" method="POST" enctype="multipart/form-data">
+                        
+                        <div class="col-12 mb-2">
+                            <div class="party-vertical-box shadow-sm">
+                                <div class="row g-3">
+                                    <div class="col-md-3 col-sm-6 party-item">
+                                        <span class="party-label">Party Name</span>
+                                        <span class="party-value">suresh S/o Ajay singh</span>
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 party-item">
+                                        <span class="party-label">Village</span>
+                                        <span class="party-value">New Gao</span>
+                                    </div>
+                                    <div class="col-md-4 col-sm-6 party-item">
+                                        <span class="party-label">Mobile Number</span>
+                                        <span class="party-value"><i class="fa-solid fa-phone text-success me-1"></i> 9193969677</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mb-2">
+                            <label class="form-label fw-bold text-secondary">Loading By (Staff)</label>
+                            <select class="party-dropdown form-select" required>
+                                <option value="1" selected>Ankit Aggrawal, 2bd03f36-2971-4d5a-8ab9-a0defe7b7bdd</option>
+                                <option value="2">Other Staff Member</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Amad Date</label>
+                            <input type="datetime-local" class="form-control" value="2026-05-15T16:29" readonly />
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Amad Pkts</label>
+                            <input type="number" class="form-control" value="1000" />
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Marka</label>
+                            <input type="text" class="form-control" value="3/1000" readonly />
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Commodity</label>
+                            <input type="text" class="form-control" value="Sugar Free" readonly />
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Amad Grading</label>
+                            <select class="form-select">
+                                <option selected>Bumfar</option>
+                                <option>Medium</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Kism</label>
+                            <select class="form-select">
+                                <option selected>Suger Free</option>
+                                <option>Desi</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <h4 class="mb-0 text-dark border-bottom pb-2 fw-semibold">Positions</h4>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Room</label>
+                            <input type="text" class="form-control" value="" />
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Floor</label>
+                            <input type="text" class="form-control" value="" />
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold text-secondary">Block</label>
+                            <input type="text" class="form-control" value="" />
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold text-secondary">Detail</label>
+                            <input type="text" class="form-control" value="" />
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <label class="form-label fw-bold text-dark">Attach New File(s)</label>
+                            <input id="fileInput" type="file" name="Files" class="form-control" accept="image/*,application/pdf" multiple />
+                            
+                            <div id="filePreview" class="mt-3"></div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <label class="form-label fw-bold text-muted mb-2">Previously Saved File(s)</label>
+                            <div class="saved-media-grid">
+                                
+                                <div class="saved-card">
+                                    <a href="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?w=200" target="_blank">
+                                        <img src="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?w=200" alt="Saved Attachment">
+                                    </a>
+                                    <div class="saved-card-footer">
+                                        <span class="text-xs text-muted">Image 1.jpg</span>
+                                    </div>
+                                </div>
+
+                                <div class="saved-card">
+                                    <a href="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=200" target="_blank">
+                                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=200" alt="Saved Attachment">
+                                    </a>
+                                    <div class="saved-card-footer">
+                                        <span class="text-xs text-muted">Image 2.png</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4 pt-2">
+                            <button type="submit" class="btn btn-primary px-5 py-2 fw-bold shadow-sm">
+                                <i class="fa-solid fa-cloud-arrow-up me-2"></i>Update
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // Init Select2 on Staff dropdown
+        $('.party-dropdown').select2({
+            placeholder: "-select-",
+            allowClear: true,
+            width: '100%'
+        });
+
+        // Handle File Input Preview Changes
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('filePreview');
+
+        fileInput.addEventListener('change', function () {
+            preview.innerHTML = '';
+            const files = fileInput.files;
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const card = document.createElement('div');
+                    card.className = 'preview-card';
+
+                    if (file.type.startsWith('image/')) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        card.appendChild(img);
+                    } else {
+                        const icon = document.createElement('div');
+                        icon.style.fontSize = '40px';
+                        icon.className = 'my-2 text-danger';
+                        icon.innerHTML = '<i class="fa-solid fa-file-pdf"></i>';
+                        card.appendChild(icon);
+                    }
+
+                    const name = document.createElement('div');
+                    name.className = 'preview-filename text-muted';
+                    name.innerText = file.name;
+                    card.appendChild(name);
+
+                    preview.appendChild(card);
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+</script>
+</body>
+</html>
